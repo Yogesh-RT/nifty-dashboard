@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nifty 50 Global Impact Dashboard</title>
+    <meta name="description" content="Real-time Nifty 50 market predictor powered by Dow Jones, Geopolitics, and Indian market sentiment analysis.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- ─── TOP NAV ─────────────────────────────────────────────────────────────── -->
+<nav class="topbar">
+    <div class="topbar-left">
+        <div class="logo">
+            <span class="logo-icon">📊</span>
+            <span class="logo-text">Nifty<strong>Impact</strong></span>
+        </div>
+        <span class="badge-india">🇮🇳 India</span>
+        <span class="badge-sep">×</span>
+        <span class="badge-us">🇺🇸 Dow Jones</span>
+    </div>
+    <div class="topbar-right">
+        <div class="live-dot"></div>
+        <span class="live-text">LIVE</span>
+        <span class="timestamp" id="timestamp">—</span>
+        <button class="refresh-btn" id="refresh-btn" onclick="loadData()">⟳ Refresh</button>
+    </div>
+</nav>
+
+<!-- ─── MAIN DASHBOARD ────────────────────────────────────────────────────────── -->
+<main class="dashboard">
+
+    <!-- ── ROW 1: KPI CARDS ──────────────────────────────────────────────────── -->
+    <section class="kpi-row" id="kpi-row">
+        <div class="kpi-card" id="kpi-prediction">
+            <div class="kpi-loader">
+                <div class="spinner"></div><span>Analysing…</span>
+            </div>
+        </div>
+        <div class="kpi-card" id="kpi-us">
+            <div class="kpi-loader"><div class="spinner"></div></div>
+        </div>
+        <div class="kpi-card" id="kpi-geo">
+            <div class="kpi-loader"><div class="spinner"></div></div>
+        </div>
+        <div class="kpi-card" id="kpi-india">
+            <div class="kpi-loader"><div class="spinner"></div></div>
+        </div>
+    </section>
+
+    <!-- ── ROW 2: CHARTS ─────────────────────────────────────────────────────── -->
+    <section class="charts-row">
+        <!-- Sentiment Comparison Bar Chart -->
+        <div class="chart-card wide">
+            <div class="chart-card-header">
+                <h2>📈 Sentiment Comparison</h2>
+                <span class="chart-subtitle">US Markets vs Geopolitics vs Indian Markets</span>
+            </div>
+            <div class="chart-wrap">
+                <canvas id="sentimentChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Nifty 50 Impact Gauge -->
+        <div class="chart-card">
+            <div class="chart-card-header">
+                <h2>🎯 Global Impact Score</h2>
+                <span class="chart-subtitle">Weighted Nifty 50 Signal</span>
+            </div>
+            <div class="chart-wrap gauge-wrap">
+                <canvas id="gaugeChart"></canvas>
+                <div class="gauge-label" id="gauge-label">—</div>
+            </div>
+        </div>
+
+        <!-- Impact Donut -->
+        <div class="chart-card">
+            <div class="chart-card-header">
+                <h2>⚖️ Weight Distribution</h2>
+                <span class="chart-subtitle">Nifty 50 Influence Factors</span>
+            </div>
+            <div class="chart-wrap">
+                <canvas id="weightChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── ROW 3: TOP IMPACT STORIES ─────────────────────────────────────────── -->
+    <section class="impact-section">
+        <div class="section-header">
+            <h2>⚡ Top Impact Stories</h2>
+            <span class="section-sub">Stories with highest market-moving potential today</span>
+        </div>
+        <div class="impact-list" id="impact-list">
+            <div class="loading-bar"><div class="loading-fill"></div></div>
+        </div>
+    </section>
+
+    <!-- ── ROW 4: NEWS COLUMNS ────────────────────────────────────────────────── -->
+    <section class="news-columns">
+
+        <div class="news-col">
+            <div class="col-header us-header">
+                <span class="col-flag">🇺🇸</span>
+                <div>
+                    <h3>US Markets</h3>
+                    <small>Dow Jones / S&P 500 / Nasdaq</small>
+                </div>
+                <div class="col-score" id="score-us">—</div>
+            </div>
+            <div class="news-list" id="news-us"></div>
+        </div>
+
+        <div class="news-col">
+            <div class="col-header geo-header">
+                <span class="col-flag">🌍</span>
+                <div>
+                    <h3>Geopolitics</h3>
+                    <small>Wars / Sanctions / Global Events</small>
+                </div>
+                <div class="col-score" id="score-geo">—</div>
+            </div>
+            <div class="news-list" id="news-geo"></div>
+        </div>
+
+        <div class="news-col">
+            <div class="col-header india-header">
+                <span class="col-flag">🇮🇳</span>
+                <div>
+                    <h3>Indian Markets</h3>
+                    <small>Nifty 50 / Sensex / BSE</small>
+                </div>
+                <div class="col-score" id="score-india">—</div>
+            </div>
+            <div class="news-list" id="news-india"></div>
+        </div>
+
+    </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
